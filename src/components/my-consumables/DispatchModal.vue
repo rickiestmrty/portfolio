@@ -1,6 +1,5 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { drivers, pharmacy } from '@/data/myConsumables'
 
@@ -23,6 +22,8 @@ const assigned = computed(() => drivers.find((d) => d.id === props.order?.driver
 const mapEl = ref(null)
 const route = ref(null) // { km, mins, approx }
 const loading = ref(false)
+// Loaded on first use. Leaflet needs a browser, and the page is also rendered in Node at build time.
+let L = null
 let map = null
 let routeToken = 0
 
@@ -58,6 +59,10 @@ async function fetchRoute(from, to) {
 }
 
 async function drawMap() {
+  const token = ++routeToken
+  L ??= (await import('leaflet')).default
+  if (token !== routeToken || !mapEl.value) return
+
   const to = props.order.address
   map = L.map(mapEl.value, { zoomControl: true, attributionControl: true, scrollWheelZoom: false })
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -69,7 +74,6 @@ async function drawMap() {
   L.marker([to.lat, to.lng], { icon: pin('to', props.order.patient[0]) }).addTo(map)
   map.fitBounds([[pharmacy.lat, pharmacy.lng], [to.lat, to.lng]], { padding: [48, 48] })
 
-  const token = ++routeToken
   loading.value = true
   route.value = null
   let result

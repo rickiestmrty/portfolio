@@ -2,13 +2,19 @@
 
 export const PHP_PER_USD = 62
 
+// Amounts on the page are rounded to these steps, each in its own currency.
+export const roundTo = { USD: 50, PHP: 1000 }
+
+// What the page opens with. Set for US companies. offer is PHP and should sit inside the opening range.
+export const defaults = { currency: 'USD', teamRegion: 'americas', offer: 100000 }
+
 export const baseSalary = 90000
 
 // The page shows the expected salary as a range of +/- this share. The exact figure only goes out by email.
 export const rangeSpread = 0.1
 
-// Range of the offer slider.
-export const offerRange = { min: 20000, max: 200000, step: 1000 }
+// Range of the offer slider. It moves in the steps of roundTo.
+export const offerRange = { min: 20000, max: 200000 }
 
 export const noticePeriodDays = 30
 
@@ -18,16 +24,10 @@ export const arrangements = [
   { value: 'onsite', label: 'Onsite', premium: 10000 },
 ]
 
-export const employmentTypes = [
-  { value: 'full-time', label: 'Full-time' },
-  { value: 'contract', label: 'Contract', disabled: true },
-  { value: 'part-time', label: 'Part-time', disabled: true },
-]
-
-export const engagements = [
-  { value: '3-months', label: '3 months', disabled: true },
-  { value: '6-months', label: '6 months', disabled: true },
-  { value: 'long-term', label: 'Long-term' },
+// Terms that are not up for negotiation. Shown as plain facts at the top of the page, not as controls.
+export const terms = [
+  { label: 'Employment', value: 'Full-time only' },
+  { label: 'Engagement', value: 'Long-term only' },
 ]
 
 // daytimeHours: how many hours of the team's workday land in my daytime (PHT).
@@ -54,14 +54,14 @@ export const teamSizes = [
   { value: 'large', label: 'Big org', premium: 5000, premiumLabel: 'Big org process overhead' },
 ]
 
-export const meetings = { max: 20, included: 8, complaintAbove: 10, premiumPerMeeting: 1000 }
+// Meetings past included raise the range.
+export const meetings = { max: 20, included: 10, premiumPerMeeting: 1000 }
 
 export const takeHome = { max: 12, warnAbove: 4 }
 
 // Checked from the lowest threshold up. The first match wins.
 export const lowOfferNotices = [
-  { below: 25000, tone: 'danger', text: 'Are you looking for a slave?' },
-  { below: 30000, tone: 'danger', text: 'Build a time machine and hire 2023 Nestor.' },
+  { below: 30000, tone: 'danger', text: 'Build a time machine and hire student Nestor.' },
   { below: 45000, tone: 'danger', text: 'This is well below the market rate for this role.' },
   { below: 60000, tone: 'warning', text: 'This falls below what my skills and experience command.' },
 ]

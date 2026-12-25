@@ -2,11 +2,12 @@
 import { computed, reactive, ref, watch } from 'vue'
 import DispatchModal from '@/components/my-consumables/DispatchModal.vue'
 import WorkflowPanel from '@/components/my-consumables/WorkflowPanel.vue'
+import ProjectHeader from '@/components/ProjectHeader.vue'
 import ProjectDemo from '@/components/ProjectDemo.vue'
 import ProjectCaseStudy from '@/components/ProjectCaseStudy.vue'
 import { drivers, orders as seed, statuses } from '@/data/myConsumables'
 
-defineProps({ title: { type: String, required: true } })
+defineProps({ project: { type: Object, required: true } })
 
 const PAGE_SIZE = 10
 const TODAY = '2026-09-30'
@@ -106,15 +107,10 @@ const onSend = ({ id, driver }) => {
 
 <template>
   <div class="page">
-    <div class="head">
-      <div class="crumb">Work / {{ title }}</div>
-      <h1>{{ title }}</h1>
-      <p>
-        A healthcare platform for pharmacies that serve NDIS and Support at Home participants. I worked with a
-        cross-functional team to turn the pharmacy’s daily routine into software that is simple to use and hard to
-        break.
-      </p>
-    </div>
+    <ProjectHeader
+      :project="project"
+      lead="A healthcare platform for pharmacies that serve NDIS and Support at Home participants. I worked with a cross-functional team to turn the pharmacy’s daily routine into software that is simple to use and hard to break."
+    />
 
     <ProjectDemo title="Try special orders" intro="Confirm an order, pack it, then send it to a driver.">
       <div class="stack-toolbar">
@@ -349,6 +345,7 @@ const onSend = ({ id, driver }) => {
   padding: var(--main-pad-y) max(var(--main-pad-x), calc((100% - var(--content-max)) / 2));
   min-height: calc(100% + 2 * var(--main-pad-y));
   background: var(--brand-myconsumables);
+  --band: color-mix(in srgb, var(--brand-myconsumables) 72%, var(--text));
   color: var(--on-brand);
   /* Buttons, tabs and highlights on this page use the navy instead of the default green. */
   --accent: var(--brand-myconsumables);
@@ -356,27 +353,6 @@ const onSend = ({ id, driver }) => {
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.crumb {
-  font-size: 13px;
-  color: var(--on-brand-muted);
-  font-family: var(--font-mono);
-}
-h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--on-brand-muted);
 }
 .switch:focus-visible,
 .tabs button:focus-visible {

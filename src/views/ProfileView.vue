@@ -33,7 +33,7 @@ const skillGroups = [
       <div class="banner" aria-hidden="true"></div>
       <div class="hero-body">
         <div class="avatar">
-          <img v-if="profile.photo" :src="profile.photo" :alt="profile.name" :style="profile.photoStyle" />
+          <img v-if="profile.photo" :src="profile.photo" :alt="profile.name" />
           <span v-else>{{ profile.initials }}</span>
         </div>
 

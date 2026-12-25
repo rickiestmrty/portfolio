@@ -1,7 +1,8 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createMemoryHistory, createRouter, createWebHistory } from 'vue-router'
 import DashboardView from './views/DashboardView.vue'
 import ProjectView from './views/ProjectView.vue'
 import HireMeView from './views/HireMeView.vue'
+import InHouseView from './views/InHouseView.vue'
 import ProfileView from './views/ProfileView.vue'
 import { pageFor } from './data/pages'
 
@@ -10,6 +11,7 @@ const routes = [
   { path: '/dashboard', name: 'dashboard', component: DashboardView },
   { path: '/projects/:slug', name: 'project', component: ProjectView, props: true },
   { path: '/hire-me', name: 'hire-me', component: HireMeView },
+  { path: '/in-house-developer', name: 'in-house-developer', component: InHouseView },
   // Old name of the Hire me page. Kept so existing links still work.
   { path: '/settings', redirect: '/hire-me' },
   { path: '/profile', name: 'profile', component: ProfileView },
@@ -17,7 +19,8 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // The prerender step runs in Node, where there is no browser history.
+  history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
   routes,
 })
 
@@ -33,6 +36,7 @@ const setMeta = (attr, key, content) => {
 }
 
 router.afterEach((to) => {
+  if (import.meta.env.SSR) return
   const { title, description } = pageFor(to.path)
   document.title = title
   setMeta('name', 'description', description)

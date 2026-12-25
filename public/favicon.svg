@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Same green as the accent color in src/style.css. The N sits on a 4-unit grid so it stays sharp at 16px. -->
+  <rect width="64" height="64" rx="14" fill="#1f5a4b" />
+  <path d="M16 16h8.5L40 38V16h8v32h-8.5L24 26v22h-8z" fill="#fff" />
+</svg>

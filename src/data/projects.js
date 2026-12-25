@@ -1,5 +1,6 @@
 import goOverbookedLogo from '../../assets/gooverbooked_logo.png'
 import atCapacityLogo from '../../assets/atcapacity_logo.png'
+import derderArsolonLogo from '../../assets/derder-arsolon_logo.webp'
 import evstreamLogo from '../../assets/evstream_logo.svg'
 import myConsumablesLogo from '../../assets/myconsumables_lgo.svg'
 
@@ -9,6 +10,10 @@ import myConsumablesLogo from '../../assets/myconsumables_lgo.svg'
 // since: true shows ongoing work as 'Since Jun 2026' instead of 'Jun 2026 – Present'.
 // tagline, role, stack: shown on the dashboard work cards.
 // study: the Problem / What I built / Result block under each demo. A value starting with 'TODO' is a fact still to fill in.
+// industry: name of the project's row under "Industries I've worked with" on the dashboard.
+// highlight: one plain sentence about the work. Not shown at the moment.
+// metrics: optional production numbers for the dashboard. Go Overbooked's are also in its study.result below, goOverbooked.js,
+// inHouse.js and pages.js. Change them all together.
 // repo: public repo URL. null hides the "View code" link.
 // engagement: key of `engagements` below (null hides the tag). Order of this list is the order everywhere (sidebar, cards, profile),
 // so the main job comes first and work done alongside it follows.
@@ -19,6 +24,8 @@ export const projects = [
     logo: atCapacityLogo,
     color: '--brand-at-capacity',
     tagline: 'Ad automation that pauses Google Ads when a business is too busy to take new work.',
+    industry: 'Enterprise Software',
+    highlight: 'Built software that pauses ads when a business is fully booked.',
     role: 'Full Stack Engineer',
     engagement: 'full-time',
     stack: ['Vue.js', 'Vuetify', 'Tiptap', 'ASP.NET Core', 'SQL Server', 'Azure Functions', 'SignalR', 'Cloudflare', 'Google Ads API'],
@@ -37,6 +44,8 @@ export const projects = [
     logo: myConsumablesLogo,
     color: '--brand-myconsumables',
     tagline: 'A healthcare platform for pharmacies serving NDIS and Support at Home participants.',
+    industry: 'Commerce',
+    highlight: 'Making special orders simple for a pharmacy.',
     role: 'Full Stack Engineer',
     engagement: 'freelance',
     stack: ['Next.js', 'TypeScript', 'MUI', 'Express', 'PostgreSQL', 'Drizzle', 'AWS'],
@@ -51,21 +60,49 @@ export const projects = [
     },
   },
   {
+    slug: 'derder-arsolon-dental',
+    name: 'Derder Arsolon Dental',
+    logo: derderArsolonLogo,
+    color: '--brand-derder-arsolon',
+    tagline: 'The landing page for a family dental clinic with six branches, with booking built in.',
+    industry: 'Dental Clinic',
+    highlight: 'Gave a six-branch dental clinic one clear way to take appointment requests.',
+    role: 'Web Developer',
+    engagement: 'freelance',
+    stack: ['JavaScript', 'Vercel'],
+    start: '2026-07-10',
+    end: '2026-12-13',
+    study: {
+      problem: 'The clinic has six branches and accepts 13 health cards, and patients book by message. Before staff can confirm a visit, they need to know the treatment, the branch and the card to check.',
+      built: 'The clinic’s landing page, from design to launch, with a two-step appointment request that asks for those details and writes the message for the patient. I also set it up to be found in local searches, and to show which buttons and branches patients choose.',
+      result: 'Live for all six branches. Each request made through the form arrives with the treatment, name, mobile number, branch and health card in one message, and the page stores none of it.',
+      repo: null,
+    },
+  },
+  {
     slug: 'go-overbooked',
     name: 'Go Overbooked',
     logo: goOverbookedLogo,
     color: '--brand-go-overbooked',
     tagline: 'A property management system that puts every booking channel for a 3 to 20 room guesthouse on one calendar, with payments, receipts and guest messages.',
+    industry: 'Hospitality',
+    highlight: 'Founded a SaaS that has managed 2,000+ bookings.',
     role: 'Founder & Full Stack Engineer',
     engagement: 'founder',
     stack: ['Vue.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Express', 'PrimeVue', 'Pinia', 'Auth0', 'Vercel'],
     start: '2025-06-01',
     end: null,
     since: true,
+    metrics: {
+      items: [
+        { value: '2,000+', label: 'bookings managed' },
+        { value: '8', label: 'active accounts' },
+      ],
+    },
     study: {
       problem: 'My family’s 9-room guesthouse on Bantayan Island took bookings from Booking.com, Agoda, walk-ins and Facebook Messenger, all tracked by hand. In Holy Week 2023, two families arrived for the same room, both paid and confirmed. Every PMS on the market was built for 200-room hotels and cost more per month than we charged for a night.',
       built: 'The whole system across four repos: the Vue 3 and TypeScript PMS app, a guest booking engine, a Node and Express partner API, and the marketing site, on Supabase with 121 SQL migrations, 20 edge functions and scheduled jobs. I wrote about 590 of the 600 commits, and I also run product, sales, marketing and support.',
-      result: '50 properties, 83 users and 789 reservations in production as of September 2026. It still runs every booking at our guesthouse.',
+      result: '2,000+ bookings managed and 8 active accounts. It still runs every booking at our guesthouse.',
       repo: null,
     },
   },
@@ -75,6 +112,8 @@ export const projects = [
     logo: evstreamLogo,
     color: '--ev-bg',
     tagline: 'Betting intelligence that tracks live odds across Australian bookmakers to find the best price.',
+    industry: 'Sports Betting',
+    highlight: 'Put 10+ bookmakers’ odds in one app.',
     role: 'Full Stack Engineer',
     engagement: 'full-time',
     stack: ['React.js', '.NET', 'GraphQL', 'Supabase'],

@@ -7,12 +7,13 @@ import NewBookingDialog from '@/components/go-overbooked/NewBookingDialog.vue'
 import EngineeringHighlights from '@/components/go-overbooked/EngineeringHighlights.vue'
 import SystemMap from '@/components/go-overbooked/SystemMap.vue'
 import ProductScope from '@/components/go-overbooked/ProductScope.vue'
+import ProjectHeader from '@/components/ProjectHeader.vue'
 import ProjectDemo from '@/components/ProjectDemo.vue'
 import ProjectCaseStudy from '@/components/ProjectCaseStudy.vue'
 import { bookings as demoBookings, links, rooms, traction } from '@/data/goOverbooked'
 import { addDays, startOfDay } from '@/utils/dates'
 
-defineProps({ title: { type: String, required: true } })
+defineProps({ project: { type: Object, required: true } })
 
 const today = startOfDay(new Date())
 const weekOffset = ref(0)
@@ -20,7 +21,7 @@ const search = ref('')
 const selected = ref(null)
 const showSync = ref(false)
 const showNew = ref(false)
-// The story is clamped to its opening lines until the visitor asks for the rest.
+// The story behind the product stays closed until the visitor asks for it.
 const storyOpen = ref(false)
 
 const weekStart = computed(() => addDays(today, weekOffset.value * 7))
@@ -60,59 +61,47 @@ const selectedRoom = computed(() => rooms.find((r) => r.id === selected.value?.r
 
 <template>
   <div class="page">
-    <div class="head">
-      <div class="crumb">Work / {{ title }}</div>
-      <h1>
-        {{ title }}
-        <a
-          :href="links.landing"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="site-link"
-          aria-label="Visit gooverbooked.com (opens in a new tab)"
-          title="gooverbooked.com"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-        </a>
-      </h1>
-      <div id="story" class="story" :class="{ open: storyOpen }">
+    <ProjectHeader
+      :project="project"
+      lead="Go Overbooked puts every booking on one calendar and handles payments, receipts, finances and guest messages for properties with 3 to 20 rooms."
+    >
+      <button type="button" class="more" aria-controls="story" :aria-expanded="storyOpen" @click="storyOpen = !storyOpen">
+        Why I built it
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div v-show="storyOpen" id="story" class="story">
         <p>
           During Holy Week 2023, two families showed up at my family’s 9-room guesthouse on Bantayan Island for the same
           room. Both had paid and both had confirmations. We were tracking Booking.com, Agoda, walk-ins and Facebook
           Messenger by hand, and every PMS on the market was built for 200-room hotels and cost more per month than we
           charged for a night. So I built one.
         </p>
-        <p v-show="storyOpen">
-          Go Overbooked puts every booking on one calendar and handles payments, receipts, finances and guest messages for
-          properties with 3 to 20 rooms. I’ve built it since June 2025, from the Vue front end to the Postgres database, and
-          I run the business too. It still runs every booking at our guesthouse.
+        <p>
+          I’ve built it since June 2025, from the Vue front end to the Postgres database, and I run the business too. It
+          still runs every booking at our guesthouse.
         </p>
       </div>
-      <button type="button" class="more" aria-controls="story" :aria-expanded="storyOpen" @click="storyOpen = !storyOpen">
-        {{ storyOpen ? 'Show less' : 'Read more' }}
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-      </button>
-    </div>
 
-    <div class="actions">
-      <a :href="links.app" target="_blank" rel="noopener noreferrer" class="btn primary">
-        Try the live app
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
-      </a>
-      <a :href="links.founderStory" target="_blank" rel="noopener noreferrer" class="btn">Founder story</a>
-      <a :href="links.exampleSite" target="_blank" rel="noopener noreferrer" class="btn">A hotel site built with it</a>
-      <span class="hint">No signup. The live app has a demo mode with sample data and a guided tour.</span>
-    </div>
+      <div class="actions">
+        <a :href="links.app" target="_blank" rel="noopener noreferrer" class="btn">
+          Try the live app
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+        </a>
+        <a :href="links.landing" target="_blank" rel="noopener noreferrer" class="link">Website</a>
+        <a :href="links.founderStory" target="_blank" rel="noopener noreferrer" class="link">Founder story</a>
+        <a :href="links.exampleSite" target="_blank" rel="noopener noreferrer" class="link">A hotel site built with it</a>
+      </div>
+      <p class="note">No signup. The live app has a demo mode with sample data and a guided tour.</p>
 
-    <section class="traction" aria-label="Traction">
-      <ul class="stats">
-        <li v-for="s in traction.stats" :key="s.label">
-          <span class="value">{{ s.value }}</span>
-          <span class="label">{{ s.label }}</span>
-        </li>
-      </ul>
-      <p class="as-of">In production as of {{ traction.asOf }}</p>
-    </section>
+      <template #stats>
+        <ul class="stats" aria-label="Traction">
+          <li v-for="s in traction.stats" :key="s.label">
+            <span class="value">{{ s.value }}</span>
+            <span class="label">{{ s.label }}</span>
+          </li>
+        </ul>
+      </template>
+    </ProjectHeader>
 
     <ProjectDemo
       title="Try the booking calendar"
@@ -237,76 +226,30 @@ const selectedRoom = computed(() => rooms.find((r) => r.id === selected.value?.r
   padding: var(--main-pad-y) max(var(--main-pad-x), calc((100% - var(--content-max)) / 2));
   min-height: calc(100% + 2 * var(--main-pad-y));
   background: var(--status-confirmed);
+  --band: var(--accent);
   color: var(--on-brand);
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.crumb {
-  font-size: 13px;
-  color: var(--on-brand-muted);
-  font-family: var(--font-mono);
-}
-h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.site-link {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  color: var(--on-brand-muted);
-  display: grid;
-  place-items: center;
-}
-.site-link:hover {
-  background: color-mix(in srgb, var(--on-brand) 14%, transparent);
-  color: var(--on-brand);
-}
-p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--on-brand-muted);
-}
-.head p {
-  max-width: 76ch;
-  line-height: 1.55;
-}
-.head p + p {
-  margin-top: 6px;
-}
-.story:not(.open) p:first-child {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
 .more {
-  align-self: flex-start;
-  padding: 2px 0;
+  min-height: 32px;
+  margin-top: 8px;
+  padding: 0;
   border: 0;
   background: none;
-  color: var(--on-brand);
-  font-size: 14px;
+  color: inherit;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
-.more:hover {
+.more:hover,
+.link:hover {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .more svg {
   transition: transform 0.15s;
@@ -314,96 +257,90 @@ p {
 .more[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
+.story p {
+  max-width: 66ch;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
 .actions {
+  margin-top: 24px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px 24px;
   flex-wrap: wrap;
 }
 .btn {
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid color-mix(in srgb, var(--on-brand) 45%, transparent);
+  height: 44px;
+  padding: 0 18px;
   border-radius: var(--radius-md);
-  color: var(--on-brand);
-  font-size: 14px;
-  font-weight: 500;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   white-space: nowrap;
 }
 .btn:hover {
-  background: color-mix(in srgb, var(--on-brand) 14%, transparent);
+  background: var(--accent-soft);
 }
-.btn.primary {
-  border-color: var(--surface);
-  background: var(--surface);
-  color: var(--status-confirmed);
-  font-weight: 600;
+.link {
+  min-height: 32px;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
 }
-.btn.primary:hover {
-  background: var(--hover);
-}
-.traction {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--on-brand-muted);
 }
 .stats {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--on-brand-line);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .stats li {
-  padding: 16px 20px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
+.stats li:first-child {
+  padding-left: 0;
+}
 .stats li + li {
-  border-left: 1px solid var(--border-soft);
+  border-left: 1px solid var(--on-brand-line);
 }
 .value {
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 .label {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
-  color: var(--text-muted);
 }
-.as-of {
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-.site-link:focus-visible,
 .switch:focus-visible,
-.new-btn:focus-visible,
-.btn:focus-visible,
-.more:focus-visible {
+.new-btn:focus-visible {
   outline-color: var(--on-brand);
 }
-@media (max-width: 768px) {
-  .story:not(.open) p:first-child {
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+@container project-header (max-width: 560px) {
+  .stats li {
+    padding: 16px 12px;
   }
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .value {
+    font-size: 24px;
   }
-  .stats li:nth-child(3) {
-    border-left: 0;
-  }
-  .stats li:nth-child(n + 3) {
-    border-top: 1px solid var(--border-soft);
+  .label {
+    font-size: 13px;
   }
 }
 .new-btn {

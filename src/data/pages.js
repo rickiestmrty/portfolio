@@ -1,24 +1,27 @@
-import { availableFromLabel } from './availability.js'
+import { availabilityLabel } from './availability.js'
 
 // Title and description per route. Read by the router (document title, Open Graph tags) and by
-// vite.config.js, which writes one index.html per route so link previews work without running JS.
-// Keep this file free of asset imports: Node loads it at build time.
+// scripts/prerender.js, which writes one index.html per route and lists every route in sitemap.xml.
 export const SITE_NAME = 'Nestor Desabille'
 
 const page = (label, description) => ({ title: `${label} | ${SITE_NAME}`, description })
 
 export const pages = {
   '/dashboard': {
-    title: `${SITE_NAME} | Full Stack Engineer`,
-    description: `Full Stack Engineer in Cebu, Philippines, building SaaS products with Vue.js and ASP.NET Core. Open to full-time roles, available from ${availableFromLabel}.`,
+    title: `${SITE_NAME} | In-House Software Developer for US Companies`,
+    description: `Full stack developer for US companies whose main business isn’t software. Internal tools, integrations and automation, remote from the Philippines.`,
   },
+  '/in-house-developer': page(
+    'In-House Developer for Non-Software Companies',
+    'Hire one full-time developer to build, connect and look after your business systems. For US companies that need software but don’t sell it.',
+  ),
   '/hire-me': page(
     'Hire me',
-    `Tell me what the role looks like and see my expected salary range. Open to full-time roles, available from ${availableFromLabel}.`,
+    `Describe the role and see my expected monthly salary range in USD. Full-time, remote from the Philippines. ${availabilityLabel}.`,
   ),
   '/profile': page(
     'Profile',
-    'Experience, skills and education of Nestor Desabille, a Full Stack Engineer with 4+ years of building SaaS products.',
+    'Experience, skills and education of Nestor Desabille, a full stack developer with 4+ years of building software for service businesses, pharmacies and guesthouses.',
   ),
   '/projects/at-capacity': page(
     'At Capacity',
@@ -28,9 +31,13 @@ export const pages = {
     'MyConsumables',
     'A healthcare platform for pharmacies serving NDIS and Support at Home participants. Interactive special orders demo.',
   ),
+  '/projects/derder-arsolon-dental': page(
+    'Derder Arsolon Dental',
+    'The landing page I designed and built for a family dental clinic with six branches, with booking built in. Screenshots, live site and case study.',
+  ),
   '/projects/go-overbooked': page(
     'Go Overbooked',
-    'A property management system I founded and built for 3 to 20 room guesthouses. 50 properties, 83 users and 789 reservations in production. Case study and interactive demo.',
+    'A property management system I founded and built for 3 to 20 room guesthouses. 2,000+ bookings managed and 8 active accounts. Case study and interactive demo.',
   ),
   '/projects/evstream': page(
     'EVStream',

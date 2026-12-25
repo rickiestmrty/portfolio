@@ -3,11 +3,12 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import OddsTable from '@/components/evstream/OddsTable.vue'
 import BetModal from '@/components/evstream/BetModal.vue'
 import PipelinePanel from '@/components/evstream/PipelinePanel.vue'
+import ProjectHeader from '@/components/ProjectHeader.vue'
 import ProjectDemo from '@/components/ProjectDemo.vue'
 import ProjectCaseStudy from '@/components/ProjectCaseStudy.vue'
 import { bookies, race, runners } from '@/data/evstream'
 
-defineProps({ title: { type: String, required: true } })
+defineProps({ project: { type: Object, required: true } })
 
 const FLASH_MS = 1400
 
@@ -139,14 +140,10 @@ const selectedCell = computed(() => selected.value && prices[selected.value.runn
 
 <template>
   <div class="page">
-    <div class="head">
-      <div class="crumb">Work / {{ title }}</div>
-      <h1>{{ title }}</h1>
-      <p>
-        A betting intelligence app I built with the product owner. It watches Australian bookmakers in real time so
-        punters can find the best price.
-      </p>
-    </div>
+    <ProjectHeader
+      :project="project"
+      lead="A betting intelligence app I built with the product owner. It watches Australian bookmakers in real time so punters can find the best price."
+    />
 
     <ProjectDemo
       title="Watch the odds board"
@@ -225,32 +222,15 @@ const selectedCell = computed(() => selected.value && prices[selected.value.runn
 
 <style scoped>
 .page {
+  /* Only the header is dark, like the EVStream app. The rest of the page keeps the default colors. */
+  --band: var(--ev-bg);
+  --band-text: var(--ev-text);
+  --logo-tile: var(--ev-hover);
   max-width: var(--content-max);
   margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.crumb {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-}
-h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text-muted);
 }
 .stack-toolbar {
   display: flex;

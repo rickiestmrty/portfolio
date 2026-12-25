@@ -5,11 +5,25 @@ Personal portfolio built as a SaaS-style dashboard.
 - Stack: Vue 3 (`<script setup>`), Vite, Vue Router. No UI library.
 - Styles: scoped CSS per component. Use the CSS variables in `src/style.css`. Do not hard-code new colors.
 - Font: Geist (body), Geist Mono (small labels). Loaded in `index.html`.
-- Routes: `/dashboard`, `/projects/:slug`, `/hire-me`, `/profile`. `/` redirects to `/dashboard`, `/settings` redirects to `/hire-me`.
-- Page titles and Open Graph text live in `src/data/pages.js`. Add an entry there for every new route.
+- Routes: `/dashboard`, `/projects/:slug`, `/hire-me`, `/in-house-developer`, `/profile`. `/` redirects to `/dashboard`, `/settings` redirects to `/hire-me`.
+- Page titles and Open Graph text live in `src/data/pages.js`. Add an entry there for every new route. It also adds the route to `sitemap.xml`.
+- Audience: US companies that need software but don't sell it (not software companies or agencies). Write copy for a business owner, not a developer.
+- Hire me page: the form is on the left and the range and offer panel stays in view on the right. On narrow pages a bar at the bottom shows the range instead. Fixed terms (`terms` in `src/data/settings.js`) are plain facts, not controls. Never print the exact salary figure on the page.
+- In-house developer page uses the dashboard's bands and `ClosingCta`, so its container is also named `landing`.
+- In-house developer page content and FAQ live in `src/data/inHouse.js`. The FAQ is also published as structured data (`src/structuredData.js`).
+- `npm run build` renders every route to static HTML (`scripts/prerender.js`), because most AI crawlers do not run JavaScript. Components must render in Node: use `window` and `document` only in `onMounted` or event handlers.
+- Canonical links and `sitemap.xml` need the site URL: `SITE_URL`, or Vercel's `VERCEL_PROJECT_PRODUCTION_URL`. Without either they are skipped.
+- Every project page starts with `ProjectHeader.vue`: a full-width band with the logo, name, one lead text and the facts (role, work type, dates, industry) from `projects.js`. Each view sets the band color with `--band`.
 - Project case blocks (Problem / What I built / Result) live in `study` in `src/data/projects.js`. `TODO` values are facts still to fill in.
+- Tab icon: a white N on `--accent`. `public/favicon.svg` is the source. `favicon.ico` and `apple-touch-icon.png` (square, phones round it) are drawn from the same shape. If one changes, redo all three.
 - `public/resume.pdf` is the Resume button's file. It is a placeholder until replaced.
 - Project list lives in `src/data/projects.js`. Profile info lives in `src/data/profile.js`.
+- The dashboard is the landing page: `HeroSection`, `TestimonialQuote`, `IndustryList`, `FeaturedProject`, `CapabilityList`, `ClosingCta` in `src/components/dashboard/`. Its text and pictures live in `src/data/dashboard.js`. Industry names, roles, dates and metrics come from `src/data/projects.js`. Its sections use container queries (`@container landing`), not media queries, because the sidebar takes part of the window.
+- `TechBackdrop.vue` prints the tech logos (`src/data/techLogos.js`) behind the hero. It is meant to be barely visible. Keep it that way.
+- `assets/go-overbooked/` has real Go Overbooked screenshots. Never add one that shows guest names. Projects without screenshots show a working sample from `src/components/dashboard/previews/`, captioned as made-up data.
+- `assets/derder-arsolon/` has real screenshots of the dental clinic's landing page (text and link in `src/data/derderArsolon.js`). The project page is a showcase of it, not a demo. The work is the landing page and its appointment request, not a clinic management system. Keep the copy to that.
+- My photo: `assets/me-avatar.webp` (square, avatars) and `assets/me-cutout.webp` (no background, dashboard hero, 2x) are both made from `assets/me-photo.webp`. If the photo changes, redo both, then update the cutout size in `src/data/profile.js` and the alt text in `HeroSection.vue`. Earlier photos are in `assets/old-photo/`.
+- Page-load animations must leave content visible if they never run, and pause under `.intro-playing` (set in `App.vue`).
 - Page content is placeholder for now (`PlaceholderPage.vue`). Replace per view when real content is ready.
 - Logout in `ProfileMenu.vue` is a TODO. It only navigates to `/`.
 - Commands: `npm run dev`, `npm run build`.

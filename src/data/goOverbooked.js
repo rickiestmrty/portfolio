@@ -40,7 +40,7 @@ export const bookings = [
     guests: 6,
     nightlyRate: 4500,
     notes:
-      'Started building Go Overbooked in June 2025, after two families arrived at my family’s guesthouse for the same room. Designed the product, architecture and data model for properties with 3 to 20 rooms. 50 properties, 83 users and 789 reservations in production as of September 2026.',
+      'Started building Go Overbooked in June 2025, after two families arrived at my family’s guesthouse for the same room. Designed the product, architecture and data model for properties with 3 to 20 rooms. 2,000+ bookings managed and 8 active accounts.',
   },
   {
     id: 'GO-10247',
@@ -116,11 +116,9 @@ export const links = {
 }
 
 export const traction = {
-  asOf: 'Sep 30, 2026',
   stats: [
-    { value: '50', label: 'Properties' },
-    { value: '83', label: 'Users' },
-    { value: '789', label: 'Reservations' },
+    { value: '2,000+', label: 'Bookings managed' },
+    { value: '8', label: 'Active accounts' },
     { value: '98%', label: 'Of the 600 commits are mine' },
   ],
 }

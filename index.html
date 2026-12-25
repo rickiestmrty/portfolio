@@ -3,24 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nestor Desabille | Full Stack Engineer</title>
+    <title>Nestor Desabille | In-House Software Developer for US Companies</title>
     <meta
       name="description"
-      content="Full Stack Engineer in Cebu, Philippines, building SaaS products with Vue.js and ASP.NET Core. Open to full-time roles, available from Nov 12, 2026."
+      content="Full stack developer for US companies whose main business isn’t software. Internal tools, integrations and automation, remote from the Philippines."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nestor Desabille" />
-    <meta property="og:title" content="Nestor Desabille | Full Stack Engineer" />
+    <meta property="og:title" content="Nestor Desabille | In-House Software Developer for US Companies" />
     <meta
       property="og:description"
-      content="Full Stack Engineer in Cebu, Philippines, building SaaS products with Vue.js and ASP.NET Core. Open to full-time roles, available from Nov 12, 2026."
+      content="Full stack developer for US companies whose main business isn’t software. Internal tools, integrations and automation, remote from the Philippines."
     />
+    <!-- Tab icon. The .ico is for browsers without SVG icons, the PNG is for phone home screens. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
     />
+    <!-- First visit: hide the prerendered page until the terminal intro covers it. Same check as App.vue.
+         The timeout shows the page anyway if the app is slow or fails to load. -->
+    <style>
+      .intro-pending #app {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      try {
+        if (localStorage.getItem('intro-seen') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('intro-pending')
+          setTimeout(() => document.documentElement.classList.remove('intro-pending'), 3000)
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

@@ -10,11 +10,14 @@
   --text-subtle: #6b6a63;
   --accent: #1f5a4b;
   --accent-soft: #e4e9e6;
+  --accent-deep: #17463a;
   --brand-go-overbooked: #007a3f;
   --brand-at-capacity: #a6c041;
   --brand-myconsumables: #004080;
+  --brand-derder-arsolon: #7d3235;
   --on-brand: #ffffff;
   --on-brand-muted: rgba(255, 255, 255, 0.9);
+  --on-brand-line: rgba(255, 255, 255, 0.24);
   --active: #eef0ec;
   --hover: #f3f3f0;
   --danger: #a3321f;

@@ -5,6 +5,7 @@ import GoOverbookedView from '@/views/GoOverbookedView.vue'
 import AtCapacityView from '@/views/AtCapacityView.vue'
 import EvStreamView from '@/views/EvStreamView.vue'
 import MyConsumablesView from '@/views/MyConsumablesView.vue'
+import DerderArsolonView from '@/views/DerderArsolonView.vue'
 import { findProject } from '@/data/projects'
 
 const props = defineProps({ slug: { type: String, required: true } })
@@ -12,10 +13,11 @@ const project = computed(() => findProject(props.slug))
 </script>
 
 <template>
-  <GoOverbookedView v-if="project?.slug === 'go-overbooked'" :title="project.name" />
-  <AtCapacityView v-else-if="project?.slug === 'at-capacity'" :title="project.name" />
-  <EvStreamView v-else-if="project?.slug === 'evstream'" :title="project.name" />
-  <MyConsumablesView v-else-if="project?.slug === 'myconsumables'" :title="project.name" />
+  <GoOverbookedView v-if="project?.slug === 'go-overbooked'" :project="project" />
+  <AtCapacityView v-else-if="project?.slug === 'at-capacity'" :project="project" />
+  <EvStreamView v-else-if="project?.slug === 'evstream'" :project="project" />
+  <MyConsumablesView v-else-if="project?.slug === 'myconsumables'" :project="project" />
+  <DerderArsolonView v-else-if="project?.slug === 'derder-arsolon-dental'" :project="project" />
   <PlaceholderPage v-else-if="project" section="Work" :title="project.name" />
   <PlaceholderPage v-else section="Work" title="Not found">
     <div>This page does not exist.</div>

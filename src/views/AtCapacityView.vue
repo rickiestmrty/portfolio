@@ -3,25 +3,22 @@ import { ref } from 'vue'
 import ServiceCard from '@/components/at-capacity/ServiceCard.vue'
 import SyncStatus from '@/components/at-capacity/SyncStatus.vue'
 import ShippedTimeline from '@/components/at-capacity/ShippedTimeline.vue'
+import ProjectHeader from '@/components/ProjectHeader.vue'
 import ProjectDemo from '@/components/ProjectDemo.vue'
 import ProjectCaseStudy from '@/components/ProjectCaseStudy.vue'
 import { services } from '@/data/atCapacity'
 
-defineProps({ title: { type: String, required: true } })
+defineProps({ project: { type: Object, required: true } })
 
 const showApi = ref(false)
 </script>
 
 <template>
   <div class="page">
-    <div class="head">
-      <div class="crumb">Work / {{ title }}</div>
-      <h1>{{ title }}</h1>
-      <p>
-        An ad automation platform I helped build. It pauses Google Ads when a business is too busy to take new work, so
-        no budget goes to leads it can't serve.
-      </p>
-    </div>
+    <ProjectHeader
+      :project="project"
+      lead="An ad automation platform I helped build. It pauses Google Ads when a business is too busy to take new work, so no budget goes to leads it can’t serve."
+    />
 
     <ProjectDemo title="See when ads pause" intro="Each card is one service. Hover over a day to see why its ads are paused.">
       <div class="toolbar">
@@ -57,30 +54,10 @@ const showApi = ref(false)
   padding: var(--main-pad-y) max(var(--main-pad-x), calc((100% - var(--content-max)) / 2));
   min-height: calc(100% + 2 * var(--main-pad-y));
   background: color-mix(in srgb, var(--brand-at-capacity) 28%, var(--bg));
+  --band: color-mix(in srgb, var(--brand-at-capacity) 72%, var(--bg));
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-.head {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.crumb {
-  font-size: 13px;
-  color: var(--text);
-  font-family: var(--font-mono);
-}
-h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text);
 }
 .toolbar {
   display: flex;

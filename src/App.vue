@@ -17,7 +17,7 @@ const readSeen = () => {
     return false
   }
 }
-const showIntro = ref(!readSeen() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+const showIntro = ref(!import.meta.env.SSR && !readSeen() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 const onIntroDone = () => {
   showIntro.value = false
   try {
@@ -35,7 +35,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="shell">
+  <!-- intro-playing holds page-load animations until the intro is gone. -->
+  <div class="shell" :class="{ 'intro-playing': showIntro }">
     <AppHeader :nav-open="navOpen" @toggle-nav="navOpen = !navOpen" />
     <div class="body">
       <AppSidebar :open="navOpen" @close="navOpen = false" />
