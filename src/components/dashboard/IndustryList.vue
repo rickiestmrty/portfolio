@@ -55,11 +55,11 @@ const roleOf = (p) =>
             </div>
           </dl>
           <div class="links">
-            <RouterLink :to="`/projects/${row.slug}`" class="more">
+            <RouterLink :to="`/projects/${row.slug}`" class="more" :data-cta="`project-${row.slug}`" data-place="industries">
               Explore {{ p.name }}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
             </RouterLink>
-            <a v-if="row.link" :href="row.link.href" target="_blank" rel="noopener noreferrer" class="more">
+            <a v-if="row.link" :href="row.link.href" target="_blank" rel="noopener noreferrer" class="more" :data-cta="`live-${row.slug}`" data-place="industries">
               {{ row.link.label }}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
             </a>

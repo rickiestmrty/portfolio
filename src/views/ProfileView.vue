@@ -42,7 +42,7 @@ const skillGroups = [
             <h1>{{ profile.name }}</h1>
             <div class="title">{{ profile.title }}</div>
           </div>
-          <a :href="`mailto:${profile.email}`" class="cta">
+          <a :href="`mailto:${profile.email}`" class="cta" data-cta="email" data-place="profile-hero">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
             Get in touch
           </a>
@@ -59,7 +59,7 @@ const skillGroups = [
           </li>
           <li>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
-            <a :href="`mailto:${profile.email}`" class="email">{{ profile.email }}</a>
+            <a :href="`mailto:${profile.email}`" class="email" data-cta="email" data-place="profile-details">{{ profile.email }}</a>
           </li>
         </ul>
 
@@ -80,7 +80,7 @@ const skillGroups = [
                 <div class="job-head">
                   <div>
                     <div class="role">{{ p.role }}</div>
-                    <RouterLink :to="`/projects/${p.slug}`" class="company">
+                    <RouterLink :to="`/projects/${p.slug}`" class="company" :data-cta="`project-${p.slug}`" data-place="profile-work">
                       {{ p.name }}
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
                     </RouterLink>

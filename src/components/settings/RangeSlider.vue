@@ -1,5 +1,6 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick } from 'vue'
+import { trackSlider } from '@/tracking'
 
 const props = defineProps({
   min: { type: Number, required: true },
@@ -7,6 +8,8 @@ const props = defineProps({
   step: { type: Number, default: 1 },
   label: { type: String, required: true },
   valueText: { type: String, default: undefined },
+  // Name of this slider in analytics.
+  trackAs: { type: String, required: true },
   // accent | warning | danger
   tone: { type: String, default: 'accent' },
   // [{ value, label, below? }]. below puts the label under the track.
@@ -18,6 +21,12 @@ const model = defineModel({ type: Number, required: true })
 const toPercent = (value) => ((value - props.min) / (props.max - props.min)) * 100
 
 const percent = computed(() => toPercent(model.value))
+
+// Fires when the thumb is let go. Wait a tick so valueText matches the new value.
+const onChange = async () => {
+  await nextTick()
+  trackSlider(props.trackAs, props.valueText ?? model.value)
+}
 </script>
 
 <template>
@@ -30,6 +39,7 @@ const percent = computed(() => toPercent(model.value))
       :step="step"
       :aria-label="label"
       :aria-valuetext="valueText"
+      @change="onChange"
     />
     <span
       v-for="marker in markers"

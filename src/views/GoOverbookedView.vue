@@ -83,13 +83,13 @@ const selectedRoom = computed(() => rooms.find((r) => r.id === selected.value?.r
       </div>
 
       <div class="actions">
-        <a :href="links.app" target="_blank" rel="noopener noreferrer" class="btn">
+        <a :href="links.app" target="_blank" rel="noopener noreferrer" class="btn" data-cta="live-go-overbooked" data-place="project-header">
           Try the live app
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
         </a>
-        <a :href="links.landing" target="_blank" rel="noopener noreferrer" class="link">Website</a>
-        <a :href="links.founderStory" target="_blank" rel="noopener noreferrer" class="link">Founder story</a>
-        <a :href="links.exampleSite" target="_blank" rel="noopener noreferrer" class="link">A hotel site built with it</a>
+        <a :href="links.landing" target="_blank" rel="noopener noreferrer" class="link" data-cta="website-go-overbooked" data-place="project-header">Website</a>
+        <a :href="links.founderStory" target="_blank" rel="noopener noreferrer" class="link" data-cta="founder-story" data-place="project-header">Founder story</a>
+        <a :href="links.exampleSite" target="_blank" rel="noopener noreferrer" class="link" data-cta="example-hotel-site" data-place="project-header">A hotel site built with it</a>
       </div>
       <p class="note">No signup. The live app has a demo mode with sample data and a guided tour.</p>
 

@@ -224,6 +224,7 @@ const goToOffer = () => {
                 :step="overlapRange.step"
                 :tone="nightHours > 0 ? 'warning' : 'accent'"
                 label="Required overlap hours"
+                track-as="overlap"
                 :value-text="`${overlapHours} hours per day`"
               />
               <SettingNotice v-if="nightHours > 0" tone="warning">
@@ -246,6 +247,7 @@ const goToOffer = () => {
                 :min="0"
                 :max="meetings.max"
                 label="Meetings per week"
+                track-as="meetings"
               />
             </template>
           </SettingRow>
@@ -257,6 +259,7 @@ const goToOffer = () => {
                 :max="takeHome.max"
                 :tone="takeHomeHours > takeHome.warnAbove ? 'warning' : 'accent'"
                 label="Unpaid take-home test hours"
+                track-as="take-home"
                 :value-text="`${takeHomeHours} hours`"
               />
               <SettingNotice v-if="takeHomeHours > takeHome.warnAbove" tone="warning">
@@ -272,7 +275,7 @@ const goToOffer = () => {
             <span class="range-bar-label">Expected per month</span>
             <span class="range-bar-value">{{ expectedRange }}</span>
           </div>
-          <button type="button" class="btn" @click="goToOffer">Make an offer</button>
+          <button type="button" class="btn" data-cta="make-offer" data-place="range-bar" @click="goToOffer">Make an offer</button>
         </div>
       </div>
 
@@ -317,6 +320,7 @@ const goToOffer = () => {
               :tone="offerNotice.tone === 'success' ? 'accent' : offerNotice.tone"
               :markers="offerMarkers"
               label="Your monthly offer"
+              track-as="offer"
               :value-text="`${format(offer)} per month`"
             />
             <div class="scale">
@@ -325,7 +329,15 @@ const goToOffer = () => {
             </div>
           </div>
           <SettingNotice :tone="offerNotice.tone">{{ offerNotice.text }}</SettingNotice>
-          <button v-if="offerAction" type="button" class="btn" :class="{ primary: offerAction.primary }" @click="openEmail">
+          <button
+            v-if="offerAction"
+            type="button"
+            class="btn"
+            :class="{ primary: offerAction.primary }"
+            :data-cta="offerAction.exact ? 'negotiate' : 'connect'"
+            data-place="offer"
+            @click="openEmail"
+          >
             {{ offerAction.label }}
           </button>
           <p class="fine">

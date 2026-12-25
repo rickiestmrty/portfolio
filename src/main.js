@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
+import { startTracking } from './tracking'
 import './style.css'
 
 const app = createApp(App).use(router)
@@ -10,4 +11,5 @@ const app = createApp(App).use(router)
 router.isReady().then(() => {
   app.mount('#app')
   document.documentElement.classList.remove('intro-pending')
+  startTracking()
 })

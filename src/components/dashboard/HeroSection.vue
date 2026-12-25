@@ -18,8 +18,8 @@ const facts = [`${profile.experience} of experience`, 'Open to full-time roles',
       <div class="copy">
         <p class="text">{{ heroText }}</p>
         <div class="actions">
-          <RouterLink to="/hire-me" class="btn primary">Hire me</RouterLink>
-          <RouterLink to="/in-house-developer" class="btn">What I’d do for you</RouterLink>
+          <RouterLink to="/hire-me" class="btn primary" data-cta="hire-me" data-place="hero">Hire me</RouterLink>
+          <RouterLink to="/in-house-developer" class="btn" data-cta="in-house" data-place="hero">What I’d do for you</RouterLink>
         </div>
       </div>
       <img

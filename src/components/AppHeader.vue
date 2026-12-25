@@ -24,8 +24,8 @@ defineEmits(['toggle-nav'])
     </div>
     <div class="actions">
       <!-- Same two calls to action as the dashboard hero (HeroSection.vue). -->
-      <RouterLink to="/in-house-developer" class="btn">What I’d do<span class="btn-rest">&nbsp;for you</span></RouterLink>
-      <RouterLink to="/hire-me" class="btn primary">Hire me</RouterLink>
+      <RouterLink to="/in-house-developer" class="btn" data-cta="in-house" data-place="header">What I’d do<span class="btn-rest">&nbsp;for you</span></RouterLink>
+      <RouterLink to="/hire-me" class="btn primary" data-cta="hire-me" data-place="header">Hire me</RouterLink>
       <ProfileMenu />
     </div>
   </header>

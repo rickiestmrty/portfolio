@@ -11,7 +11,7 @@ import { testimonial } from '@/data/dashboard'
       <span class="name">{{ testimonial.name }}</span>
       <span>{{ testimonial.role }}</span>
       <span>{{ testimonial.company }}</span>
-      <a :href="testimonial.source" target="_blank" rel="noopener noreferrer" aria-label="See it on LinkedIn (opens in a new tab)">
+      <a :href="testimonial.source" target="_blank" rel="noopener noreferrer" data-cta="linkedin" data-place="testimonial" aria-label="See it on LinkedIn (opens in a new tab)">
         See it on LinkedIn
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
       </a>

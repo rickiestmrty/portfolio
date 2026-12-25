@@ -13,8 +13,8 @@ const { image } = featured
       <div class="lead">
         <p>{{ featured.text }}</p>
         <div class="actions">
-          <RouterLink :to="`/projects/${project.slug}`" class="btn">Explore {{ project.name }}</RouterLink>
-          <a :href="featured.demo" target="_blank" rel="noopener noreferrer" class="demo" aria-label="Open the live demo (opens in a new tab)">
+          <RouterLink :to="`/projects/${project.slug}`" class="btn" :data-cta="`project-${project.slug}`" data-place="featured">Explore {{ project.name }}</RouterLink>
+          <a :href="featured.demo" target="_blank" rel="noopener noreferrer" class="demo" :data-cta="`live-${project.slug}`" data-place="featured" aria-label="Open the live demo (opens in a new tab)">
             Open the live demo
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
           </a>

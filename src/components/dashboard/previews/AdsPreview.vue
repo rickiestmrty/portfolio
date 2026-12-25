@@ -25,6 +25,7 @@ const paused = computed(() => booked.value >= pauseAt)
       :min="0"
       :max="CAPACITY"
       label="Jobs booked today"
+      track-as="ads-sample"
       :value-text="`${booked} of ${CAPACITY} jobs`"
       :tone="paused ? 'danger' : 'accent'"
       :markers="[{ value: pauseAt, label: 'Ads pause' }]"

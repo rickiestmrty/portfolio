@@ -24,6 +24,7 @@ Personal portfolio built as a SaaS-style dashboard.
 - `assets/derder-arsolon/` has real screenshots of the dental clinic's landing page (text and link in `src/data/derderArsolon.js`). The project page is a showcase of it, not a demo. The work is the landing page and its appointment request, not a clinic management system. Keep the copy to that.
 - My photo: `assets/me-avatar.webp` (square, avatars) and `assets/me-cutout.webp` (no background, dashboard hero, 2x) are both made from `assets/me-photo.webp`. If the photo changes, redo both, then update the cutout size in `src/data/profile.js` and the alt text in `HeroSection.vue`. Earlier photos are in `assets/old-photo/`.
 - Page-load animations must leave content visible if they never run, and pause under `.intro-playing` (set in `App.vue`).
+- Analytics: Vercel Web Analytics, set up in `src/tracking.js`. Every CTA needs `data-cta` (what it does) and `data-place` (where it sits). Every `RangeSlider` needs `track-as`. Never send the exact salary figure.
 - Page content is placeholder for now (`PlaceholderPage.vue`). Replace per view when real content is ready.
 - Logout in `ProfileMenu.vue` is a TODO. It only navigates to `/`.
 - Commands: `npm run dev`, `npm run build`.

@@ -8,7 +8,7 @@ import { profile } from '@/data/profile'
     <h2 id="cta-title">{{ closing.title }}</h2>
     <div>
       <p>{{ closing.text }}</p>
-      <a :href="`mailto:${profile.email}`" class="btn">Contact me</a>
+      <a :href="`mailto:${profile.email}`" class="btn" data-cta="email" data-place="closing">Contact me</a>
     </div>
   </section>
 </template>

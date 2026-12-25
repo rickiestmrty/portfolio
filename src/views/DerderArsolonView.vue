@@ -12,7 +12,7 @@ defineProps({ project: { type: Object, required: true } })
       :project="project"
       lead="A family dental clinic with six branches in Metro Manila. I designed and built the landing page where patients find a branch and ask for a visit."
     >
-      <a :href="siteUrl" target="_blank" rel="noopener noreferrer" class="btn">
+      <a :href="siteUrl" target="_blank" rel="noopener noreferrer" class="btn" :data-cta="`live-${project.slug}`" data-place="project-header">
         Visit the live site
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
       </a>
@@ -20,7 +20,7 @@ defineProps({ project: { type: Object, required: true } })
 
     <section class="showcase" aria-labelledby="showcase-title">
       <h2 id="showcase-title">The landing page</h2>
-      <a :href="siteUrl" target="_blank" rel="noopener noreferrer" class="screens" aria-label="Visit the live site (opens in a new tab)">
+      <a :href="siteUrl" target="_blank" rel="noopener noreferrer" class="screens" :data-cta="`live-${project.slug}`" data-place="showcase" aria-label="Visit the live site (opens in a new tab)">
         <img v-bind="homeShot" />
         <img v-bind="phoneShot" class="phone" />
       </a>
