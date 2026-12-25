@@ -119,7 +119,8 @@ export const traction = {
   stats: [
     { value: '2,000+', label: 'Bookings managed' },
     { value: '8', label: 'Active accounts' },
-    { value: '98%', label: 'Of the 600 commits are mine' },
+    // Same four as `channels` above.
+    { value: '4', label: 'Booking sites synced to one calendar' },
   ],
 }
 

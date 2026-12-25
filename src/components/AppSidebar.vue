@@ -9,7 +9,7 @@ defineEmits(['close'])
   <Transition name="fade">
     <div v-if="open" class="scrim" aria-hidden="true" @click="$emit('close')" />
   </Transition>
-  <nav id="app-sidebar" class="sidebar" :class="{ open }" aria-label="Work">
+  <nav id="app-sidebar" class="sidebar" :class="{ open }" aria-label="Main">
     <div class="group">
       <RouterLink to="/dashboard" class="nav-item" active-class="active">
         <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></svg>
@@ -24,7 +24,7 @@ defineEmits(['close'])
         In-house developer
       </RouterLink>
 
-      <div class="label projects-label">Work</div>
+      <div class="label projects-label">Use Cases</div>
       <RouterLink
         v-for="p in projects"
         :key="p.slug"
@@ -80,6 +80,7 @@ defineEmits(['close'])
   display: flex;
   align-items: center;
   gap: 12px;
+  transition: background 0.15s;
 }
 .nav-item:hover {
   background: var(--hover);
@@ -130,6 +131,7 @@ defineEmits(['close'])
 }
 @media (prefers-reduced-motion: reduce) {
   .sidebar,
+  .nav-item,
   .fade-enter-active,
   .fade-leave-active {
     transition: none;

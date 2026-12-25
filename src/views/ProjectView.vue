@@ -18,8 +18,8 @@ const project = computed(() => findProject(props.slug))
   <EvStreamView v-else-if="project?.slug === 'evstream'" :project="project" />
   <MyConsumablesView v-else-if="project?.slug === 'myconsumables'" :project="project" />
   <DerderArsolonView v-else-if="project?.slug === 'derder-arsolon-dental'" :project="project" />
-  <PlaceholderPage v-else-if="project" section="Work" :title="project.name" />
-  <PlaceholderPage v-else section="Work" title="Not found">
+  <PlaceholderPage v-else-if="project" section="Use Cases" :title="project.name" />
+  <PlaceholderPage v-else section="Use Cases" title="Not found">
     <div>This page does not exist.</div>
   </PlaceholderPage>
 </template>
