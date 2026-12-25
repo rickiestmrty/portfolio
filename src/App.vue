@@ -85,8 +85,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   overflow: auto;
   padding: var(--main-pad-y) var(--main-pad-x);
 }
-/* An animation, not <Transition>: the new page is swapped in at once and never waits for the old one to leave. */
-.page-in {
+/* An animation, not <Transition>: the new page is swapped in at once and never waits for the old one to leave.
+   :deep because the router creates the page element, so it does not get this component's scope. */
+.main > :deep(.page-in) {
   animation: page-in 0.28s ease-out;
 }
 @keyframes page-in {
@@ -96,7 +97,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-in {
+  .main > :deep(.page-in) {
     animation: none;
   }
 }
