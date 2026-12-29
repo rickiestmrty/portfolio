@@ -8,8 +8,9 @@ import IntroSequence from './components/IntroSequence.vue'
 const route = useRoute()
 const navOpen = ref(false)
 
-// Terminal intro plays once per browser (a localStorage flag) and is skipped for reduced motion.
-const INTRO_KEY = 'intro-seen'
+// The intro plays once per browser (a localStorage flag) and is skipped for reduced motion.
+// Dashboard only: it builds the hero portrait. index.html makes the same check, keep the two in step.
+const INTRO_KEY = 'intro-rain-seen'
 const readSeen = () => {
   try {
     return localStorage.getItem(INTRO_KEY) === '1'
@@ -17,7 +18,12 @@ const readSeen = () => {
     return false
   }
 }
-const showIntro = ref(!import.meta.env.SSR && !readSeen() && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+const showIntro = ref(
+  !import.meta.env.SSR &&
+    route.name === 'dashboard' &&
+    !readSeen() &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+)
 const onIntroDone = () => {
   showIntro.value = false
   try {

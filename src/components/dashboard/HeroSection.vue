@@ -1,4 +1,5 @@
 <script setup>
+import PortraitTwinkle from './PortraitTwinkle.vue'
 import TechBackdrop from './TechBackdrop.vue'
 import { availabilityLabel } from '@/data/availability'
 import { heroText } from '@/data/dashboard'
@@ -22,14 +23,18 @@ const facts = [`${profile.experience} of experience`, 'Open to full-time roles',
           <RouterLink to="/in-house-developer" class="btn" data-cta="in-house" data-place="hero">What I’d do for you</RouterLink>
         </div>
       </div>
-      <img
-        class="portrait"
-        :src="profile.cutout.src"
-        :width="profile.cutout.width"
-        :height="profile.cutout.height"
-        :alt="`${profile.name}, in a black T-shirt`"
-        fetchpriority="high"
-      />
+      <div class="portrait">
+        <img
+          class="figure"
+          data-intro-target
+          :src="profile.cutout.src"
+          :width="profile.cutout.width"
+          :height="profile.cutout.height"
+          :alt="`${profile.name}, in a black T-shirt, drawn in 1s and 0s`"
+          fetchpriority="high"
+        />
+        <PortraitTwinkle />
+      </div>
       <ul class="facts">
         <li v-for="f in facts" :key="f">{{ f }}</li>
       </ul>
@@ -117,6 +122,10 @@ h1 {
    It is taller than the text beside it, so the head rises into the free space next to the headline's last line. */
 .portrait {
   grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  align-self: end;
+}
+.figure {
   /* White outline along the silhouette. Each shadow also widens the ones before it, so four make an even line.
      The clip removes the outline under the flat cut, so the photo still stands on the line. */
   --o: 2.5px;
@@ -124,7 +133,6 @@ h1 {
     drop-shadow(0 var(--o) var(--on-brand)) drop-shadow(0 calc(var(--o) * -1) var(--on-brand));
   clip-path: inset(-8px -8px 0);
   display: block;
-  align-self: end;
   width: 100%;
   height: auto;
 }

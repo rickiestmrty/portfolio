@@ -1,5 +1,6 @@
 import mePhoto from '../../assets/me-avatar.webp'
-import meCutout from '../../assets/me-cutout.webp'
+import meBinary from '../../assets/me-binary.webp'
+import meTwinkle from '../../assets/me-twinkle.webp'
 import { availabilityLabel } from './availability'
 
 export const profile = {
@@ -14,8 +15,9 @@ export const profile = {
   availability: `Open to full-time roles. ${availabilityLabel}.`,
   // Avatar image. Set to null to show the initials instead.
   photo: mePhoto,
-  // Same photo without the background, cropped at the chest. Stands in front of the cards in the dashboard hero.
-  cutout: { src: meCutout, width: 1143, height: 900 },
+  // Same photo without the background, cropped at the chest and drawn in 1s and 0s (scripts/binary-portrait.py). Stands in the dashboard hero.
+  // twinkle: the same digits in solid dark, and how many there are across and down.
+  cutout: { src: meBinary, width: 1344, height: 1054, twinkle: { src: meTwinkle, cols: 96, rows: 62 } },
   // Dashboard greeting. Taken from the resume.
   title: 'Full Stack Engineer',
   // What I want to be hired as. Shown above the dashboard headline.

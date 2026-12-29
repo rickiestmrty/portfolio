@@ -1,4 +1,5 @@
 <script setup>
+import IndustryIcon from './IndustryIcon.vue'
 import AdsPreview from './previews/AdsPreview.vue'
 import OddsPreview from './previews/OddsPreview.vue'
 import OrderPreview from './previews/OrderPreview.vue'
@@ -29,7 +30,7 @@ const roleOf = (p) =>
 
     <ul class="rows">
       <li v-for="{ project: p, ...row } in rows" :key="row.slug" class="row" :class="{ flagship: row.flagship }">
-        <h3>{{ p.industry }}</h3>
+        <h3><IndustryIcon :name="row.icon" class="icon" />{{ p.industry }}</h3>
 
         <div class="body">
           <p class="problem">{{ row.problem }}</p>
@@ -120,6 +121,16 @@ h3 {
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+/* As tall as one line of the title, so it stays on the first line when the name wraps. */
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--accent);
 }
 /* The flagship gives its picture the wide side and stacks the text beside it. */
 .flagship {

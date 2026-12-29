@@ -25,16 +25,23 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
     />
-    <!-- First visit: hide the prerendered page until the terminal intro covers it. Same check as App.vue.
+    <!-- First visit: hide the prerendered page until the intro covers it, on the same black. Same check as App.vue.
          The timeout shows the page anyway if the app is slow or fails to load. -->
     <style>
       .intro-pending #app {
         visibility: hidden;
       }
+      .intro-pending body {
+        background: #000;
+      }
     </style>
     <script>
       try {
-        if (localStorage.getItem('intro-seen') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (
+          /^\/(dashboard\/?)?$/.test(location.pathname) &&
+          localStorage.getItem('intro-rain-seen') !== '1' &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
           document.documentElement.classList.add('intro-pending')
           setTimeout(() => document.documentElement.classList.remove('intro-pending'), 3000)
         }

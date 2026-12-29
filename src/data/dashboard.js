@@ -23,12 +23,14 @@ export const testimonial = {
 }
 
 // One row per industry, in this order. The industry name is `industry` in projects.js.
+// icon: the picture beside the industry name, a key of `icons` in IndustryIcon.vue.
 // problem: what the business deals with. work: what I did about it. Keep both in step with `study` in projects.js.
 // link: optional live site, shown next to the case study link.
 // image: a real product screenshot. Without one, the row shows the project's working sample (see IndustryList.vue).
 export const industries = [
   {
     slug: 'go-overbooked',
+    icon: 'bed',
     flagship: true,
     problem:
       'Small guesthouses take bookings from Booking.com, Agoda, walk-ins and Facebook Messenger. Tracked by hand, the same room can get sold twice.',
@@ -43,18 +45,21 @@ export const industries = [
   },
   {
     slug: 'at-capacity',
+    icon: 'building',
     problem:
       'Agencies run Google Ads for many client accounts at once. Each one has to be onboarded, its reviews and errors watched, and its ad spend kept in step with its budget.',
     work: 'Built the client onboarding wizard, review tracking across several locations and an in-app notification center. 15+ accounts onboarded.',
   },
   {
     slug: 'myconsumables',
+    icon: 'bag',
     problem:
       'Pharmacies serving NDIS and Support at Home participants in Australia need their daily routine in software that is simple to use and hard to break.',
     work: 'Working with a cross-functional team to turn that routine into reliable software, starting with special orders.',
   },
   {
     slug: 'derder-arsolon-dental',
+    icon: 'tooth',
     problem:
       'A dental clinic with six branches books patients by message. Staff need the treatment, the branch and the health card before they can confirm a visit.',
     work: 'Designed and built the clinic’s landing page, with a two-step appointment request that puts all of those details in one message.',
@@ -66,6 +71,7 @@ export const industries = [
   },
   {
     slug: 'evstream',
+    icon: 'trophy',
     problem:
       'The same runner is priced differently across Australian bookmakers, and the prices keep moving, so the best one is hard to see.',
     work: 'Integrated 10+ bookmakers into one platform and improved the interface before its public launch.',
