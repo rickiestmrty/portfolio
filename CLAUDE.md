@@ -26,6 +26,7 @@ Personal portfolio built as a SaaS-style dashboard.
 - Intro (`IntroSequence.vue`): 1s and 0s fall on black and build the hero portrait in its real position (`data-intro-target` in `HeroSection.vue`), then the black fades into the dashboard. If the portrait is below the fold (phones), the page is scrolled to it during the build, then scrolls back to the top. Plays once per browser, on `/dashboard` only. `App.vue` and `index.html` both check when it plays: keep the path and the `localStorage` key the same in both.
 - Page-load animations must leave content visible if they never run, and pause under `.intro-playing` (set in `App.vue`).
 - Analytics: Vercel Web Analytics, set up in `src/tracking.js`. Every CTA needs `data-cta` (what it does) and `data-place` (where it sits). Every `RangeSlider` needs `track-as`. Never send the exact salary figure.
+- Microsoft Clarity (session recordings) is the script in the `<head>` of `index.html`. It also runs in `npm run dev`. It records what is on the page, so never render anything private.
 - Page content is placeholder for now (`PlaceholderPage.vue`). Replace per view when real content is ready.
 - Logout in `ProfileMenu.vue` is a TODO. It only navigates to `/`.
 - Commands: `npm run dev`, `npm run build`.
