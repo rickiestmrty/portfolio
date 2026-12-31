@@ -2,6 +2,7 @@ import { availabilityLabel } from './availability.js'
 
 // Title and description per route. Read by the router (document title, Open Graph tags) and by
 // scripts/prerender.js, which writes one index.html per route and lists every route in sitemap.xml.
+// `unlisted: true` keeps a page out of sitemap.xml and out of search results (noindex).
 export const SITE_NAME = 'Nestor Desabille'
 
 const page = (label, description) => ({ title: `${label} | ${SITE_NAME}`, description })
@@ -15,10 +16,14 @@ export const pages = {
     'In-House Developer for Non-Software Companies',
     'Hire one full-time developer to build, connect and look after your business systems. For US companies that need software but don’t sell it.',
   ),
-  '/hire-me': page(
-    'Hire me',
-    `Describe the role and see my expected monthly salary range in USD. Full-time, remote from the Philippines. ${availabilityLabel}.`,
-  ),
+  // Unlisted: reached only from "See my salary range" on the In-house developer page.
+  '/hire-me': {
+    ...page(
+      'Hire me',
+      `Describe the role and see my expected monthly salary range in USD. Full-time, remote from the Philippines. ${availabilityLabel}.`,
+    ),
+    unlisted: true,
+  },
   '/profile': page(
     'Profile',
     'Experience, skills and education of Nestor Desabille, a full stack developer with 4+ years of building software for service businesses, pharmacies and guesthouses.',
@@ -45,4 +50,7 @@ export const pages = {
   ),
 }
 
-export const pageFor = (path) => pages[path] ?? pages['/dashboard']
+// Any address without a page. Built as 404.html, which Vercel serves with a 404 status.
+export const notFound = { ...page('Page not found', 'This page does not exist.'), unlisted: true }
+
+export const pageFor = (path) => pages[path.replace(/\/+$/, '')] ?? notFound

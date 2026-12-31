@@ -1,11 +1,11 @@
 <script setup>
 import PortraitTwinkle from './PortraitTwinkle.vue'
 import TechBackdrop from './TechBackdrop.vue'
-import { availabilityLabel } from '@/data/availability'
 import { heroText } from '@/data/dashboard'
 import { profile } from '@/data/profile'
 
-const facts = [`${profile.experience} of experience`, 'Open to full-time roles', availabilityLabel]
+// No hiring status here. Availability is only on the In-house developer and Hire me pages.
+const facts = [`${profile.experience} of experience`, `Based in ${profile.location}`, 'Works with US teams']
 </script>
 
 <template>
@@ -19,8 +19,8 @@ const facts = [`${profile.experience} of experience`, 'Open to full-time roles',
       <div class="copy">
         <p class="text">{{ heroText }}</p>
         <div class="actions">
-          <RouterLink to="/hire-me" class="btn primary" data-cta="hire-me" data-place="hero">Hire me</RouterLink>
-          <RouterLink to="/in-house-developer" class="btn" data-cta="in-house" data-place="hero">What I’d do for you</RouterLink>
+          <RouterLink to="/in-house-developer" class="btn primary" data-cta="in-house" data-place="hero">What I can do</RouterLink>
+          <a :href="`mailto:${profile.email}`" class="btn" data-cta="email" data-place="hero">Get in touch</a>
         </div>
       </div>
       <div class="portrait">

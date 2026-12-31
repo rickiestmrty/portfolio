@@ -4,7 +4,7 @@ import { renderToString } from 'vue/server-renderer'
 import App from './App.vue'
 import router from './router'
 
-export { pages } from './data/pages'
+export { notFound, pages } from './data/pages'
 export { structuredData } from './structuredData'
 
 export async function render(path) {

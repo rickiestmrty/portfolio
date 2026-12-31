@@ -263,7 +263,7 @@ const onSend = ({ id, driver }) => {
 
     <DispatchModal :order="dispatching" :show-workflow="showWorkflow" @close="dispatching = null" @send="onSend" />
 
-    <ProjectCaseStudy slug="myconsumables" title="What I’m working on" />
+    <ProjectCaseStudy slug="myconsumables" title="What I worked on" />
   </div>
 </template>
 

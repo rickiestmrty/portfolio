@@ -4,8 +4,10 @@ import ProjectView from './views/ProjectView.vue'
 import HireMeView from './views/HireMeView.vue'
 import InHouseView from './views/InHouseView.vue'
 import ProfileView from './views/ProfileView.vue'
+import NotFoundView from './views/NotFoundView.vue'
 import { pageFor } from './data/pages'
 
+// The two redirects are also in vercel.json, so crawlers get a real redirect on the live site.
 const routes = [
   { path: '/', redirect: '/dashboard' },
   { path: '/dashboard', name: 'dashboard', component: DashboardView },
@@ -15,7 +17,7 @@ const routes = [
   // Old name of the Hire me page. Kept so existing links still work.
   { path: '/settings', redirect: '/hire-me' },
   { path: '/profile', name: 'profile', component: ProfileView },
-  { path: '/:pathMatch(.*)*', redirect: '/' },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
 ]
 
 const router = createRouter({

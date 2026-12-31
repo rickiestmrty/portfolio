@@ -71,7 +71,7 @@ const selectedRoom = computed(() => rooms.find((r) => r.id === selected.value?.r
       </button>
       <div v-show="storyOpen" id="story" class="story">
         <p>
-          During Holy Week 2023, two families showed up at my family’s 9-room guesthouse on Bantayan Island for the same
+          During Holy Week 2023, two families showed up at my family’s 11-room guesthouse on Bantayan Island for the same
           room. Both had paid and both had confirmations. We were tracking Booking.com, Agoda, walk-ins and Facebook
           Messenger by hand, and every PMS on the market was built for 200-room hotels and cost more per month than we
           charged for a night. So I built one.

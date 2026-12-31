@@ -7,18 +7,15 @@ import SettingNotice from '@/components/settings/SettingNotice.vue'
 import {
   PHP_PER_USD,
   arrangements,
-  baseSalary,
+  baseRange,
   defaults,
   lowOfferNotices,
-  meetings,
   negotiateFrom,
   nightDifferentialPerHour,
   offerRange,
   overlapRange,
-  rangeSpread,
   roleFocuses,
   roundTo,
-  takeHome,
   teamRegions,
   teamSizes,
   terms,
@@ -33,8 +30,6 @@ const teamRegion = ref(defaults.teamRegion)
 const overlapHours = ref(4)
 const roleFocus = ref('full-stack')
 const teamSize = ref('small')
-const meetingsPerWeek = ref(4)
-const takeHomeHours = ref(2)
 
 // One rounding step of a currency, in PHP.
 const stepIn = (code) => (code === 'USD' ? roundTo.USD * PHP_PER_USD : roundTo.PHP)
@@ -65,9 +60,7 @@ const nightHours = computed(() => Math.max(0, overlapHours.value - region.value.
 
 // Expected salary
 
-const meetingsOverLimit = computed(() => Math.max(0, meetingsPerWeek.value - meetings.included))
-
-// What moves the range. Only labels are shown, so the exact figure cannot be added up from the page.
+// What moves the range. Shown as labels only.
 const adjustments = computed(() => {
   const arrangementOption = find(arrangements, arrangement.value)
   const role = find(roleFocuses, roleFocus.value)
@@ -77,25 +70,22 @@ const adjustments = computed(() => {
     { label: `Night differential (${nightHours.value}h/day)`, amount: nightHours.value * nightDifferentialPerHour },
     { label: `${role.label} focus`, amount: role.premium },
     { label: team.premiumLabel, amount: team.premium },
-    { label: `Meetings past ${meetings.included}/week`, amount: meetingsOverLimit.value * meetings.premiumPerMeeting },
   ]
   return items.filter((item) => item.amount > 0).map((item) => item.label)
 })
 
-// The exact figure. It is never rendered. It only goes into the email behind "Let’s negotiate".
-const expected = computed(
+// Added to both ends of the range.
+const premiums = computed(
   () =>
-    baseSalary +
     find(arrangements, arrangement.value).premium +
     nightHours.value * nightDifferentialPerHour +
     find(roleFocuses, roleFocus.value).premium +
-    find(teamSizes, teamSize.value).premium +
-    meetingsOverLimit.value * meetings.premiumPerMeeting,
+    find(teamSizes, teamSize.value).premium,
 )
 
 // Rounded in the currency on screen, so an offer is compared with the same numbers the page shows.
-const lowIn = (code) => roundIn(expected.value * (1 - rangeSpread), code)
-const highIn = (code) => roundIn(expected.value * (1 + rangeSpread), code)
+const lowIn = (code) => roundIn(baseRange.low + premiums.value, code)
+const highIn = (code) => roundIn(baseRange.high + premiums.value, code)
 const rangeLow = computed(() => lowIn(currency.value))
 const rangeHigh = computed(() => highIn(currency.value))
 
@@ -136,12 +126,11 @@ const offerMarkers = computed(() => [
 // No button below negotiateFrom.
 const offerAction = computed(() => {
   const amount = `${format(offer.value)}/month`
-  if (offer.value >= rangeHigh.value) return { label: 'Let’s connect', primary: true, subject: `Job offer: ${amount}`, exact: false }
-  if (offer.value >= negotiateFrom) return { label: 'Let’s negotiate', primary: false, subject: `Salary discussion: ${amount}`, exact: true }
+  if (offer.value >= rangeHigh.value) return { label: 'Let’s connect', primary: true, subject: `Job offer: ${amount}` }
+  if (offer.value >= negotiateFrom) return { label: 'Let’s negotiate', primary: false, subject: `Salary discussion: ${amount}` }
   return null
 })
 
-// Built on click so the exact figure is not sitting in the page as a link.
 const openEmail = () => {
   const action = offerAction.value
   if (!action) return
@@ -158,11 +147,6 @@ const openEmail = () => {
       `${region.value.label} team, ${overlapHours.value}h overlap/day`,
     ].join(', ')}`,
   ]
-  if (action.exact) {
-    const php = `₱${expected.value.toLocaleString('en-US')}`
-    const usd = `$${Math.round(expected.value / PHP_PER_USD).toLocaleString('en-US')}`
-    lines.push(`Your exact figure for this setup: ${php}/month (about ${usd})`)
-  }
   const query = `subject=${encodeURIComponent(action.subject)}&body=${encodeURIComponent(lines.join('\n'))}`
   window.location.href = `mailto:${profile.email}?${query}`
 }
@@ -234,41 +218,6 @@ const goToOffer = () => {
           </SettingRow>
         </section>
 
-        <section class="card" aria-labelledby="conditions-title">
-          <h2 id="conditions-title">Working conditions</h2>
-          <SettingRow
-            title="Meetings per week"
-            :value="`${meetingsPerWeek}`"
-            :description="`More than ${meetings.included} a week raises my range.`"
-          >
-            <template #below>
-              <RangeSlider
-                v-model="meetingsPerWeek"
-                :min="0"
-                :max="meetings.max"
-                label="Meetings per week"
-                track-as="meetings"
-              />
-            </template>
-          </SettingRow>
-          <SettingRow title="Unpaid take-home test" :value="`${takeHomeHours}h`">
-            <template #below>
-              <RangeSlider
-                v-model="takeHomeHours"
-                :min="0"
-                :max="takeHome.max"
-                :tone="takeHomeHours > takeHome.warnAbove ? 'warning' : 'accent'"
-                label="Unpaid take-home test hours"
-                track-as="take-home"
-                :value-text="`${takeHomeHours} hours`"
-              />
-              <SettingNotice v-if="takeHomeHours > takeHome.warnAbove" tone="warning">
-                Anything past {{ takeHome.warnAbove }} hours is free consulting.
-              </SettingNotice>
-            </template>
-          </SettingRow>
-        </section>
-
         <!-- Narrow screens only: keeps the range in view while the form is being filled in. -->
         <div class="range-bar">
           <div>
@@ -334,7 +283,7 @@ const goToOffer = () => {
             type="button"
             class="btn"
             :class="{ primary: offerAction.primary }"
-            :data-cta="offerAction.exact ? 'negotiate' : 'connect'"
+            :data-cta="offerAction.primary ? 'connect' : 'negotiate'"
             data-place="offer"
             @click="openEmail"
           >
@@ -342,7 +291,6 @@ const goToOffer = () => {
           </button>
           <p class="fine">
             Before tax. ₱{{ PHP_PER_USD }} = $1.
-            <template v-if="offerAction?.exact">The email includes my exact figure for this setup.</template>
           </p>
         </section>
       </aside>

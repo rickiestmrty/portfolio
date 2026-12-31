@@ -9,14 +9,15 @@ import { profile } from '@/data/profile'
 const emit = defineEmits(['done'])
 
 const { cols, rows } = profile.cutout.twinkle
-const SPAWN_TIME = 4.6 // seconds in which all digits start to fall
+// Spawn + longest fall + hold + reveal stays under 2 seconds, so the headline is never far away.
+const SPAWN_TIME = 0.8 // seconds in which all digits start to fall
 const SPAWN_CURVE = 2.8 // higher = fewer digits at the start and more at the end
-const HOLD = 0.5 // seconds the finished portrait stands on black
-const HOLD_SCROLLED = 1 // the same, when the page was scrolled to show the portrait
-const SCROLL_BACK = 1.6 // seconds the page takes to scroll back to the top, while the black fades
-const REVEAL = 2 // seconds the black takes to fade
+const HOLD = 0.1 // seconds the finished portrait stands on black
+const HOLD_SCROLLED = 0.1 // the same, when the page was scrolled to show the portrait
+const SCROLL_BACK = 0.4 // seconds the page takes to scroll back to the top, while the black fades
+const REVEAL = 0.4 // seconds the black takes to fade
 const SKIP = 0.3
-const IMAGE_TIMEOUT = 4000
+const IMAGE_TIMEOUT = 1500
 
 const canvas = ref(null)
 const phase = ref('rain') // rain → reveal, or → skipped
@@ -83,7 +84,7 @@ function makeDigits() {
       size: between(11, 19),
       alpha: between(0.35, 1),
       start: SPAWN_TIME * (i / all.length) ** (1 / SPAWN_CURVE),
-      fall: between(1, 1.6),
+      fall: between(0.35, 0.6),
       landed: false,
     }))
   landedAt = Math.max(...cells.map((c) => c.start + c.fall))

@@ -6,15 +6,14 @@ export const PHP_PER_USD = 62
 export const roundTo = { USD: 50, PHP: 1000 }
 
 // What the page opens with. Set for US companies. offer is PHP and should sit inside the opening range.
-export const defaults = { currency: 'USD', teamRegion: 'americas', offer: 100000 }
+export const defaults = { currency: 'USD', teamRegion: 'americas', offer: 170000 }
 
-export const baseSalary = 90000
-
-// The page shows the expected salary as a range of +/- this share. The exact figure only goes out by email.
-export const rangeSpread = 0.1
+// The range before the premiums below. Everything in this file ships to the browser, so it only holds numbers
+// that are fine to show. The lowest figure I would accept does not belong here.
+export const baseRange = { low: 138000, high: 172000 }
 
 // Range of the offer slider. It moves in the steps of roundTo.
-export const offerRange = { min: 20000, max: 200000 }
+export const offerRange = { min: 20000, max: 250000 }
 
 export const noticePeriodDays = 30
 
@@ -51,20 +50,14 @@ export const roleFocuses = [
 export const teamSizes = [
   { value: 'solo', label: 'Solo', premium: 10000, premiumLabel: 'Solo developer (the whole department)' },
   { value: 'small', label: 'Small team', premium: 0 },
-  { value: 'large', label: 'Big org', premium: 5000, premiumLabel: 'Big org process overhead' },
+  { value: 'large', label: 'Larger team', premium: 5000, premiumLabel: 'Larger team' },
 ]
-
-// Meetings past included raise the range.
-export const meetings = { max: 20, included: 10, premiumPerMeeting: 1000 }
-
-export const takeHome = { max: 12, warnAbove: 4 }
 
 // Checked from the lowest threshold up. The first match wins.
 export const lowOfferNotices = [
-  { below: 30000, tone: 'danger', text: 'Build a time machine and hire student Nestor.' },
-  { below: 45000, tone: 'danger', text: 'This is well below the market rate for this role.' },
-  { below: 60000, tone: 'warning', text: 'This falls below what my skills and experience command.' },
+  { below: 70000, tone: 'danger', text: 'This is well below my range.' },
+  { below: 110000, tone: 'warning', text: 'This is too far below my range for a full-time role.' },
 ]
 
 // Offers from here up get a "Let's negotiate" button. Offers that meet my ask get "Let's connect".
-export const negotiateFrom = 60000
+export const negotiateFrom = 110000

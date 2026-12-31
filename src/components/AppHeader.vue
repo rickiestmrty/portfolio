@@ -24,8 +24,8 @@ defineEmits(['toggle-nav'])
     </div>
     <div class="actions">
       <!-- Same two calls to action as the dashboard hero (HeroSection.vue). -->
-      <RouterLink to="/in-house-developer" class="btn" data-cta="in-house" data-place="header">What I’d do<span class="btn-rest">&nbsp;for you</span></RouterLink>
-      <RouterLink to="/hire-me" class="btn primary" data-cta="hire-me" data-place="header">Hire me</RouterLink>
+      <a :href="`mailto:${profile.email}`" class="btn contact" data-cta="email" data-place="header">Get in touch</a>
+      <RouterLink to="/in-house-developer" class="btn primary" data-cta="in-house" data-place="header">What I can do</RouterLink>
       <ProfileMenu />
     </div>
   </header>
@@ -119,18 +119,18 @@ defineEmits(['toggle-nav'])
     display: grid;
   }
 }
-/* No room for the full name and full labels next to each other on a phone. */
+/* No room for the full name and both buttons next to each other on a phone. */
 @media (max-width: 560px) {
-  .brand-rest,
-  .btn-rest {
+  .brand-rest {
     display: none;
   }
   .btn {
     padding: 0 10px;
   }
 }
-@media (max-width: 350px) {
-  .brand {
+/* The email link is also in the hero and the profile menu, so the name keeps its place here. */
+@media (max-width: 400px) {
+  .contact {
     display: none;
   }
 }

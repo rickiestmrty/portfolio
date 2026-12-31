@@ -48,14 +48,14 @@ export const industries = [
     icon: 'building',
     problem:
       'Agencies run Google Ads for many client accounts at once. Each one has to be onboarded, its reviews and errors watched, and its ad spend kept in step with its budget.',
-    work: 'Built the client onboarding wizard, review tracking across several locations and an in-app notification center. 15+ accounts onboarded.',
+    work: 'Built the client onboarding wizard and the screens agencies use to manage all their client accounts in one place. Now building Belay, a new product line that pauses ads when a budget is cut. 15+ accounts onboarded.',
   },
   {
     slug: 'myconsumables',
     icon: 'bag',
     problem:
       'Pharmacies serving NDIS and Support at Home participants in Australia need their daily routine in software that is simple to use and hard to break.',
-    work: 'Working with a cross-functional team to turn that routine into reliable software, starting with special orders.',
+    work: 'Worked with a cross-functional team to turn that routine into software, starting with special orders.',
   },
   {
     slug: 'derder-arsolon-dental',

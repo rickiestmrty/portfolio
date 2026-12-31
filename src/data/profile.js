@@ -1,7 +1,6 @@
 import mePhoto from '../../assets/me-avatar.webp'
 import meBinary from '../../assets/me-binary.webp'
 import meTwinkle from '../../assets/me-twinkle.webp'
-import { availabilityLabel } from './availability'
 
 export const profile = {
   name: 'Nestor Desabille',
@@ -12,7 +11,6 @@ export const profile = {
   // Served from /public. Replace the placeholder file with the real resume, keep the name.
   resume: '/resume.pdf',
   resumeFileName: 'Nestor-Desabille-Resume.pdf',
-  availability: `Open to full-time roles. ${availabilityLabel}.`,
   // Avatar image. Set to null to show the initials instead.
   photo: mePhoto,
   // Same photo without the background, cropped at the chest and drawn in 1s and 0s (scripts/binary-portrait.py). Stands in the dashboard hero.

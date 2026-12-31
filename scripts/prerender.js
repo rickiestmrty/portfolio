@@ -1,7 +1,7 @@
 // Runs after `vite build`. Writes one index.html per route with that page's text, title, Open Graph tags
 // and structured data, plus sitemap.xml and robots.txt.
 // Most AI crawlers and link previews do not run JavaScript, so without this they only see an empty page.
-// Hosts serve a real file before the SPA rewrite, so /projects/at-capacity gets its own HTML.
+// There is no SPA rewrite: every route is a real file, and any other address gets 404.html.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const outDir = join(root, 'dist')
 const serverDir = join(root, 'dist-ssr')
-const { pages, render, structuredData } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url))
+const { notFound, pages, render, structuredData } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url))
 
 // SITE_URL wins. On Vercel the production domain is used, custom domain included.
 const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -25,13 +25,17 @@ const swap = (html, pattern, replacement) => {
 
 const template = readFileSync(join(outDir, 'index.html'), 'utf8')
 
-async function buildPage(path, { title, description }) {
+// No route has this path, so the router renders NotFoundView. It gets no canonical link.
+const NOT_FOUND = '/404'
+
+async function buildPage(path, { title, description, unlisted }) {
   const t = escapeAttr(title)
   const d = escapeAttr(description)
   const url = `${siteUrl}${path}`
   const jsonLd = JSON.stringify(structuredData(path, siteUrl)).replace(/</g, '\\u003c')
   const head = [
-    ...(siteUrl ? [`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`] : []),
+    ...(unlisted ? ['<meta name="robots" content="noindex" />'] : []),
+    ...(siteUrl && path !== NOT_FOUND ? [`<link rel="canonical" href="${url}" />`, `<meta property="og:url" content="${url}" />`] : []),
     `<script type="application/ld+json">${jsonLd}</script>`,
   ]
 
@@ -53,9 +57,13 @@ for (const [path, page] of Object.entries(pages)) {
   if (path === '/dashboard') writeFileSync(join(outDir, 'index.html'), html)
 }
 
+writeFileSync(join(outDir, '404.html'), await buildPage(NOT_FOUND, notFound))
+
 const robots = ['User-agent: *', 'Allow: /']
 if (siteUrl) {
-  const urls = Object.keys(pages).map((path) => `  <url><loc>${siteUrl}${path}</loc></url>`)
+  const urls = Object.keys(pages)
+    .filter((path) => !pages[path].unlisted)
+    .map((path) => `  <url><loc>${siteUrl}${path}</loc></url>`)
   writeFileSync(
     join(outDir, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,

@@ -25,7 +25,7 @@ export const problems = [
   },
   {
     title: 'The daily routine has too many steps',
-    text: 'I am working with a team that turns a pharmacy’s daily routine, starting with special orders, into software staff can rely on.',
+    text: 'I worked with a team to turn a pharmacy’s special orders into one workflow, from confirming the order to sending it out with a driver.',
     work: 'myconsumables',
     linkLabel: 'See MyConsumables',
   },
@@ -68,6 +68,6 @@ export const faqs = [
   },
   {
     question: 'What do you cost, and when can you start?',
-    answer: `The Hire me page shows my expected monthly salary range in US dollars and updates it as you describe the role. ${availabilityLabel}.`,
+    answer: `Use the “See my salary range” button at the top of this page. It shows my expected monthly range in US dollars and updates it as you describe the role. ${availabilityLabel}.`,
   },
 ]
